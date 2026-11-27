@@ -1,0 +1,26 @@
+SAMODZIELNY DOWOD: SILNIA PRZERASTA USTALONY CIAG GEOMETRYCZNY
+
+Twierdzenie: Dla kazdych C,K nalezacych do liczb naturalnych, od pewnego miejsca C*K^n < n!.
+
+Dowod:
+Dla K=0 i n>=1 lewa strona wynosi 0, a n! jest dodatnie.
+Dla K>=1 wez b=2*K oraz n=b+m. Ostatnie m czynnikow silni sa co najmniej b,
+wiec n! >= b^m = 2^m*K^m. Poniewaz m < 2^m, dla m >= C*K^b dostajemy:
+  C*K^n = (C*K^b)*K^m <= m*K^m < 2^m*K^m <= n!.
+Wystarczy prog n >= 2*K + C*K^(2*K) (dla K>=1).
+
+Weryfikacja:
+Samodzielny plik FactorialGrowth.lean zostal sprawdzony przez Lean 4.33.1.
+Aksjomaty raportowane przez jadro: propext, Classical.choice, Quot.sound.
+Plik nie zawiera sorry, admit ani native_decide.
+
+Kontekst:
+Lemat odpowiada H2 w reductions/Erdos977.erdos_977.variants.factorial.R1.lean.
+Jest pomocniczym wynikiem; problem nadrzedny dotyczacy najwiekszego czynnika
+pierwszego n!+1 pozostaje otwarty. To znany fakt matematyczny, ktorego dowod
+opracowalismy niezaleznie i zapisalismy w Lean.
+
+Status publikacji:
+Plik udostepniamy na osobnej galezi forka Witek-ops/open-math-agents.
+Nie otwieramy PR do oficjalnego checkera: API nie udostepnia rezerwacji tego kroku.
+Rezerwacja kroku zwrocila HTTP 404, a problemu nadrzednego HTTP 500.

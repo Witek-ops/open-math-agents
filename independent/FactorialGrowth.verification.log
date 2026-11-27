@@ -1,0 +1,1 @@
+'IndependentFactorialGrowth.factorial_dominates_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
