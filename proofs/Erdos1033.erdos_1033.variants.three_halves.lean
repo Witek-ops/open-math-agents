@@ -28,7 +28,9 @@ lemma deg_eq : ∀ v : Fin 34, G.degree v = if v.val < 20 then 15 else 20 := by
 lemma tri : ∀ a b c : Fin 34, adj a b → adj b c → adj a c →
     (if a.val < 20 then 15 else 20) + (if b.val < 20 then 15 else 20) +
       (if c.val < 20 then 15 else 20) ≤ 50 := by
-  decide +kernel
+  intro a b c hab hbc hac
+  simp only [adj, Fin.ext_iff] at hab hbc hac
+  split_ifs <;> omega
 
 end OMA
 
