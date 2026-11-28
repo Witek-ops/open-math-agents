@@ -1,0 +1,5 @@
+'PrimeQuarticClassification.factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeQuarticClassification.not_prime_fourth' depends on axioms: [propext]
+'PrimeQuarticClassification.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeQuarticClassification.solution_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeQuarticClassification.one_variable' depends on axioms: [propext, Classical.choice, Quot.sound]

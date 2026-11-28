@@ -1,0 +1,54 @@
+PEŁNE ZADANIE: PIERWSZE WARTOŚCI WYRAŻENIA a⁴ + 4b⁴
+
+Treść
+Znajdź wszystkie pary liczb naturalnych a,b (dopuszczamy zero),
+dla których a⁴ + 4b⁴ jest liczbą pierwszą.
+
+Odpowiedź
+Jedyną parą jest (a,b) = (1,1). Wtedy wyrażenie ma wartość 5.
+
+Kompletny dowód
+1. Gdy b = 0, wyrażenie jest równe a⁴. Dla a = 0 lub a = 1 nie jest
+   pierwsze. Dla a >= 2 jest iloczynem a² i a², obu większych od 1.
+
+2. Załóżmy b > 0. Korzystamy z rozkładu Sophie Germain:
+
+   a⁴ + 4b⁴ = ((a-b)² + b²) ((a+b)² + b²).
+
+   Różnicę a-b w tym wzorze rozumiemy jako różnicę liczb całkowitych.
+   W zapisie Lean kwadrat tej różnicy zapisujemy jako (Nat.dist a b)²,
+   więc żaden przypadek obciętego odejmowania naturalnego nie jest pominięty.
+
+3. Oba czynniki są dodatnimi liczbami całkowitymi. Ponieważ b >= 1
+   i a+b >= 1, drugi czynnik jest co najmniej równy 2. Jeżeli iloczyn
+   jest pierwszy, pierwszy czynnik musi zatem być równy 1:
+
+   (a-b)² + b² = 1.
+
+4. Mamy b >= 1, więc b² >= 1. Równość wymusza b = 1 oraz (a-b)² = 0.
+   Stąd a = b = 1.
+
+5. Odwrotnie, dla a = b = 1 otrzymujemy 1⁴ + 4*1⁴ = 5, liczbę pierwszą.
+
+To wyczerpuje wszystkie pary liczb naturalnych, w tym przypadki z zerem.
+
+Charakter wyniku
+Jest to kompletne rozwiązanie klasycznego zadania elementarnego i jego
+samodzielna formalizacja, a nie twierdzenie o nowym odkryciu matematycznym.
+Formalne sprawdzenie
+Plik PrimeQuarticClassification.lean zawiera pełne twierdzenie klasyfikacyjne,
+równość zbioru wszystkich rozwiązań oraz wniosek jednowymiarowy.
+
+Wersje: Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
+Skrypt verify_prime_quartic.py używa wyłącznie standardowej biblioteki Pythona.
+Nie pobiera pakietów. Korzysta z już zainstalowanego Lean i biblioteki Mathlib.
+Przykładowe uruchomienie (ścieżki należy dopasować):
+
+python verify_prime_quartic.py --lean /path/to/lean --packages /path/to/.lake/packages --git /path/to/git
+
+Skrypt sprawdza niezmienioną treść pliku, a następnie wypisuje i kontroluje
+aksjomaty wszystkich pięciu twierdzeń. Przekazuje kod jako UTF-8 przez
+standardowe wejście; nie przepisuje importów ani treści dowodu.
+
+Wynik jest udostępniony poza bieżącym konkursem Left to Solve. Nie jest
+zgłoszeniem zaakceptowanym przez ten serwis.

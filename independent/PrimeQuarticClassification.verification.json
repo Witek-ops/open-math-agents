@@ -1,0 +1,53 @@
+{
+  "problem": "Find every natural-number pair (a,b) for which a^4+4*b^4 is prime.",
+  "answer": {
+    "a": 1,
+    "b": 1,
+    "prime_value": 5
+  },
+  "scope": "Complete classification, including zero; independent formalization of a classical exercise.",
+  "publication": "Independent solution outside the Left to Solve event; no competition acceptance claimed.",
+  "checked_utc": "2026-11-28T23:44:36.404683+00:00",
+  "verification_tool_sha256_utf8_lf": "5fcfc955756b48dc2e33881f45dbe1b2a9179d29e5092a99fbdeed262c3c9cab",
+  "verdict": "passed",
+  "source_sha256_utf8_lf": "c0612bd4e8bfa7efeec418bd25cf6f4ed00bc2b8548b8fd0f9230af0597eff1c",
+  "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "expected_mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "actual_mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Unchanged UTF-8 source through standard input; separate axiom audit",
+  "stages": {
+    "source_check": {
+      "returncode": 0,
+      "seconds": 4.006
+    },
+    "axioms": {
+      "returncode": 0,
+      "seconds": 4.035
+    }
+  },
+  "axiom_reports": {
+    "PrimeQuarticClassification.factorization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PrimeQuarticClassification.not_prime_fourth": [
+      "propext"
+    ],
+    "PrimeQuarticClassification.classification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PrimeQuarticClassification.solution_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PrimeQuarticClassification.one_variable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
