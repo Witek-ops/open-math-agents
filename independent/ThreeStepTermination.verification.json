@@ -1,0 +1,28 @@
+{
+  "verdict": "passed",
+  "source_sha256_utf8_lf": "773031b7c505878582885e6111b905800b8e5d15a54622fa38e8cc568492c922",
+  "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "expected_mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "actual_mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Unchanged UTF-8 source through standard input; separate axiom audit",
+  "stages": {
+    "source_check": {
+      "returncode": 0,
+      "seconds": 2.521
+    },
+    "axioms": {
+      "returncode": 0,
+      "seconds": 2.276
+    }
+  },
+  "axiom_reports": {
+    "OMA.S_oeis_a067433.termination_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.S_oeis_a067433.main": [
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

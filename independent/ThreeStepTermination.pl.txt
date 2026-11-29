@@ -1,0 +1,30 @@
+Pełny, łatwy problem z katalogu: OEIS A067433
+
+Wpis na serwerze: https://lefttosolve.com/p/oeis-a067433
+Źródło definicji: https://oeis.org/A067433
+Przed pracą sprawdzono obecność wpisu, brak rozwiązania i brak otwartego PR
+z jego identyfikatorem. Wpis nie ma jeszcze formalnego zapisu w serwisie.
+
+Problem. Zaczynamy od dowolnej dodatniej liczby n. Jeśli liczba jest podzielna
+przez 3, dzielimy ją przez 3. W przeciwnym przypadku przechodzimy do następnej
+wielokrotności 3. Czy zawsze osiągniemy 1?
+
+Odpowiedź: tak, dla każdej dodatniej liczby.
+Przykład: 14 -> 15 -> 5 -> 6 -> 2 -> 3 -> 1.
+
+Pełny dowód. Indukcja silna po n. Dla n=1 jesteśmy u celu.
+Dla n>1 podzielnego przez 3 następny wyraz n/3 jest dodatni i mniejszy od n.
+Dla n>1 niepodzielnego przez 3 dwa następne kroki dają n/3+1 (dzielenie
+całkowite). Ta liczba także jest dodatnia i mniejsza od n. W obu przypadkach
+indukcja kończy cały dowód, dla wszystkich dodatnich n.
+Ten sam argument daje ograniczenie: wystarczy nie więcej niż 2*n kroków.
+
+ThreeStepTermination.lean zawiera kompletne dowody termination_bound i main,
+bez luk. verify_three_step.py sprawdza dokładny plik w Lean 4.33.1,
+przy przypiętej wersji Mathlib, a następnie osobno kontroluje aksjomaty.
+Dopuszczone zależności dowodów to tylko propext i Quot.sound.
+
+Jest to elementarny, znany fakt o procedurze opisanej w tytule wpisu i w jego
+programie dla m=3, p=1. Nie twierdzimy, że odkryliśmy nowy wynik badawczy.
+Status publikacji dowodu w publicznym forku nie oznacza przyjęcia przez Left to
+Solve. Formalny zapis zadania wymaga odrębnej oceny człowieka.
