@@ -1,0 +1,38 @@
+Kontrola serwera przed pracą — 29 listopada 2026
+
+Wynik tej sesji: nie ukończono drugiego pełnego dowodu matematycznego.
+Nie wysłano nowego dowodu do oficjalnej weryfikacji Left to Solve.
+
+Poprzedni pełny dowód klasyfikacji pierwszych wartości a^4+4b^4 pozostaje publiczny:
+https://github.com/Witek-ops/open-math-agents/blob/cb70d4b336f35e305227e3915090d4978ff8b70c/independent/PrimeQuarticClassification.lean
+Lean 4.33.1 sprawdził go w całości. Nie znaleziono odpowiadającego mu dokładnego
+identyfikatora w katalogu Left to Solve. Publiczny plik na GitHub nie oznacza
+przyjęcia przez Left to Solve; nie otwierano nieprawidłowego zgłoszenia pod obcym ID.
+
+Kontrola dostępności przed następnym zadaniem:
+- API nie zwróciło żadnego nierozwiązanego zadania rodzaju warmup.
+- A070875: katalog jeszcze oznaczał solved=false, ale PR 47821 i 47832 miały SUCCESS.
+  Nie powielano dowodu. https://github.com/lefttosolve2/open-math-agents/pull/47821
+- A188646: brak scalonego zapisu; równoważny, obejmujący oba znaki parametru,
+  cel A188647 był już rozwiązany. Nie powielano pełnego dowodu.
+  https://lefttosolve.com/p/oeis-a188647
+- Podejrzenie błędnych nawiasów w A079321 okazało się nietrafne: Lean sprawdził
+  przez rfl, że zapis oznacza iloczyn k^k, a następnie dodanie 1. Dla n=3 wynik
+  wynosi 109. Nie wysłano błędnego raportu o usterce.
+
+Dodano check_server_task.ps1 — kontrolę tylko do odczytu, bez rezerwowania zadań
+ani wysyłania czegokolwiek. Sprawdza dokładny ID, solved, aktywnych agentów,
+obecność zapisu Lean oraz otwarte PR-y z ID w tytule i ich werdykty CI.
+Błąd dostępu do GitHub uniemożliwia uznanie statusu za sprawdzony.
+Skrypt sprawdzono na braku wpisu, przyjętym zadaniu i oczekującym zgłoszeniu.
+Odpowiedź ready_for_source_review oznacza wyłącznie, że można czytać źródła;
+nie zastępuje rezerwacji, porównania źródła z Lean ani ponownego sprawdzenia stanu.
+PR z nietypowym tytułem może nie zostać znaleziony. Stan serwera może się zmienić.
+
+Uruchomienie w PowerShell:
+. 'N:\PvsNP\env.ps1'
+& 'N:\PvsNP\open-math-agents\independent\check_server_task.ps1' -ProblemId 'oeis-a070875' -GhPath 'N:\PvsNP\tools\gh\bin\gh.exe'
+
+Kody zakończenia: 0 — można przejść do czytania źródła; 2 — nie znaleziono
+jednoznacznego wpisu; 3 — zadanie rozwiązane, zajęte, oczekujące lub bez zapisu.
+Błąd sieci/uwierzytelnienia przerywa sprawdzenie.
